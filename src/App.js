@@ -1,25 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from "react";
 
-function App() {
+function TituloDinamico() {
+  const [texto, setTexto] = useState("");
+
+  // Atualiza o título da aba do navegador sempre que o texto mudar
+  useEffect(() => {
+    document.title = texto === "" ? "Título Dinâmico" : texto;
+  }, [texto]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ textAlign: "center", marginTop: "50px" }}>
+      <h1>Título Dinâmico da Página</h1>
+      <input
+        type="text"
+        value={texto}
+        onChange={(e) => setTexto(e.target.value)}
+        placeholder="Digite algo..."
+        style={{ padding: "8px", width: "250px", fontSize: "16px" }}
+      />
+      <p>Você digitou: {texto}</p>
     </div>
   );
 }
 
-export default App;
+export default TituloDinamico;
